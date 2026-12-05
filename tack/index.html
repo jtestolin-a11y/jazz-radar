@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Tres&#x27;s Tack Radar — Equestrian Consignment Scout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --hunter: #183526;
+    --hunter-mid: #234936;
+    --hunter-soft: #EBF1ED;
+    --leather: #8F4D2A;
+    --leather-soft: #F7ECE5;
+    --brass: #C8A049;
+    --brass-light: #E6C97A;
+    --brass-soft: #FBF5E4;
+    --cream: #F8F4EC;
+    --paper: #FFFFFF;
+    --linen: #F2ECE1;
+    --border: #E5DCCB;
+    --ink: #221E1A;
+    --muted: #6C6358;
+    --navy: #243C5A;
+    --navy-soft: #EAF0F7;
+    --amber: #945B1A;
+    --amber-soft: #FDF3E3;
+    --shadow-sm: 0 2px 8px rgba(34, 30, 26, 0.05);
+    --shadow-md: 0 10px 26px rgba(24, 53, 38, 0.10);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(135deg, #132A1E 0%, var(--hunter) 48%, var(--hunter-mid) 100%);
+    color: #FDFBF7;
+    border-bottom: 4px solid var(--brass);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 88% 20%, rgba(200, 160, 73, 0.16), transparent 45%),
+                radial-gradient(circle at 12% 90%, rgba(143, 77, 42, 0.18), transparent 42%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 26px 24px 22px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .crest {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(230, 201, 122, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 18px rgba(200, 160, 73, 0.14);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    letter-spacing: 0.01em;
+    color: #FFFDF8;
+  }
+  .hero h1 span.accent {
+    color: var(--brass-light);
+  }
+  .hero-sub {
+    font-size: 13.5px;
+    color: #D7E2DA;
+    margin: 0;
+  }
+  .hero-sub strong {
+    color: #FFFDF8;
+    font-weight: 600;
+  }
+  .hero-meta {
+    text-align: right;
+    font-size: 12.5px;
+    color: #C7D6CC;
+  }
+  .hero-meta .budget-pill {
+    display: inline-block;
+    background: rgba(200, 160, 73, 0.18);
+    border: 1px solid rgba(230, 201, 122, 0.45);
+    color: var(--brass-light);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  /* Main Container */
+  .wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+
+  /* Note Banner */
+  .welcome-strip {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--leather);
+    border-radius: 12px;
+    padding: 13px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+    font-size: 13.5px;
+    color: #3E3730;
+  }
+  .welcome-strip strong {
+    color: var(--hunter);
+  }
+  .welcome-steps {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .welcome-steps span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Stats Row */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .stat-val {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--hunter);
+    margin-top: 2px;
+  }
+  .stat-val.leather { color: var(--leather); }
+  .stat-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* Controls Bar */
+  .controls {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pills-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pill {
+    background: var(--linen);
+    color: var(--ink);
+    border: 1px solid transparent;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .pill:hover {
+    background: #EAE0D0;
+  }
+  .pill.active {
+    background: var(--hunter);
+    color: #FFFDF8;
+    border-color: var(--hunter);
+    box-shadow: 0 2px 6px rgba(24, 53, 38, 0.22);
+  }
+  .pill .cnt {
+    font-size: 11.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.07);
+  }
+  .pill.active .cnt {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--brass-light);
+  }
+  .pill.star-pill {
+    background: var(--brass-soft);
+    color: #6B4D0E;
+    border-color: #E7D29A;
+  }
+  .pill.star-pill.active {
+    background: var(--brass);
+    color: #1F1707;
+    border-color: var(--brass);
+  }
+  .pill.star-pill.active .cnt {
+    background: rgba(0,0,0,0.14);
+    color: #1F1707;
+  }
+
+  .tools-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1 1 240px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 9px 14px 9px 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13.5px;
+    background: #FCFBF8;
+    color: var(--ink);
+    outline: none;
+    font-family: inherit;
+  }
+  .search-box input:focus {
+    border-color: var(--hunter);
+    background: #FFFFFF;
+  }
+  .search-box .search-ico {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  .right-tools {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  select.sort-select {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #FCFBF8;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .view-toggle {
+    display: inline-flex;
+    background: var(--linen);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .view-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .view-btn.active {
+    background: var(--paper);
+    color: var(--hunter);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .restore-btn {
+    border: 1px dashed var(--border);
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+  }
+  .restore-btn:hover {
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+
+  /* Card Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    gap: 18px;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #D2C3AA;
+  }
+  .card.saved {
+    border-color: var(--brass);
+    box-shadow: 0 0 0 1px var(--brass), var(--shadow-sm);
+  }
+  .card-img-wrap {
+    position: relative;
+    background: var(--linen);
+    height: 235px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid #EFE7DA;
+    text-decoration: none;
+  }
+  .card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    transition: transform 0.25s ease;
+  }
+  .card:hover .card-img-wrap img {
+    transform: scale(1.03);
+  }
+  .img-placeholder {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+  }
+  .price-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--hunter);
+    color: #FFFDF8;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(24, 53, 38, 0.25);
+    border: 1px solid rgba(230, 201, 122, 0.45);
+  }
+  .brand-chip {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .brand-schleese { background: var(--hunter); color: var(--brass-light); border: 1px solid var(--brass); }
+  .brand-bates { background: var(--navy); color: #F5F8FC; }
+  .brand-circle-y { background: var(--leather); color: #FFF9F5; }
+  .brand-big-horn { background: #6D451B; color: #FFF9F2; }
+
+  .card-body {
+    padding: 15px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .store-line {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.3;
+    margin-bottom: 9px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-title:hover {
+    color: var(--hunter);
+    text-decoration: underline;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 9px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--linen);
+    color: #4D453C;
+  }
+  .badge.dressage { background: var(--hunter-soft); color: var(--hunter); }
+  .badge.seat { background: var(--brass-soft); color: #6B4D0E; }
+  .badge.feature { background: #F4EFE7; color: #5C4E3E; border: 1px solid #E7DEC9; }
+  .badge.warn { background: #FDF0ED; color: #9A3424; }
+
+  .snippet {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 14px;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 7px;
+    padding-top: 11px;
+    border-top: 1px solid #F0E9DC;
+    align-items: center;
+  }
+  .btn-primary {
+    flex: 1;
+    text-align: center;
+    background: var(--hunter);
+    color: #FFFDF8;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 9px;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover {
+    background: var(--hunter-mid);
+  }
+  .btn-comp {
+    background: var(--brass-soft);
+    color: #6B4D0E;
+    border: 1px solid #E5CE95;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 9px;
+    white-space: nowrap;
+  }
+  .btn-comp:hover {
+    background: #F4E7C3;
+  }
+  .btn-icon {
+    background: #FAF7F2;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 9px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    transition: all 0.15s;
+  }
+  .btn-icon:hover {
+    border-color: var(--brass);
+    color: var(--ink);
+  }
+  .btn-icon.saved {
+    background: var(--brass);
+    border-color: var(--brass);
+    color: #1F1707;
+  }
+
+  /* Table View */
+  .table-wrap {
+    display: none;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #EFE7DA;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--hunter);
+    color: #E8F0EA;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+  tr:hover td {
+    background: #FCF9F4;
+  }
+  .tbl-thumb {
+    width: 66px;
+    height: 54px;
+    object-fit: contain;
+    background: var(--linen);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 2px;
+    display: block;
+  }
+  .tbl-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .tbl-title:hover {
+    color: var(--hunter);
+    text-decoration: underline;
+  }
+  .tbl-price {
+    font-weight: 700;
+    color: var(--hunter);
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 52px 20px;
+    background: var(--paper);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    color: var(--muted);
+    display: none;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .footer a {
+    color: var(--hunter);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-meta { text-align: left; }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 14px 14px 36px; }
+    .hero-inner { padding: 20px 14px 18px; }
+    .hero h1 { font-size: 24px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-lockup">
+      <div class="crest" aria-hidden="true">
+        <!-- Elegant Dressage Horse Head & Horseshoe Crest -->
+        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 46C10.5 39.5 9.5 29 14 20.5C17 14.8 23 10.5 32 10.5C41 10.5 47 14.8 50 20.5C54.5 29 53.5 39.5 48 46" stroke="#E6C97A" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="15" cy="24" r="1.4" fill="#E6C97A"/>
+          <circle cx="14" cy="33" r="1.4" fill="#E6C97A"/>
+          <circle cx="49" cy="24" r="1.4" fill="#E6C97A"/>
+          <circle cx="50" cy="33" r="1.4" fill="#E6C97A"/>
+          <path d="M24 50C24 43 24.5 37.5 26 33C23.5 34.5 21.5 35 19.5 34C18.2 33.3 18.2 31.4 19.2 29.8L25.5 21.5L28 16.5L31.5 19.8C33.5 19.4 36.2 19.8 38.5 21.4C41.8 23.8 43 28.4 42.5 34.5C42.1 39.5 41.2 44.5 41.5 50" stroke="#FFFDF8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="27.5" cy="24.2" r="1.3" fill="#E6C97A"/>
+          <path d="M35 23.5C37.5 25.5 38.8 29 38.6 34.5" stroke="#E6C97A" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Tres&rsquo;s <span class="accent">Tack Radar</span></h1>
+        <p class="hero-sub"><strong>Live Consignment Saddle Scout</strong> · Schleese · Bates · Circle Y · Big Horn</p>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="budget-pill">Target Budget: Up to $1,000</div><br/>
+      Updated December 05, 2026 · 03:41 PM
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="welcome-strip">
+    <div>
+      <strong>Your 40 years of horse sense is the secret weapon.</strong> AGY watches 13 live consignment tack shops so you never have to dig—just scan the photos, spot the gems, and check sold comps in one click.
+    </div>
+    <div class="welcome-steps">
+      <span>1. Browse matches</span>
+      <span>·</span>
+      <span>2. Check leather &amp; tree</span>
+      <span>·</span>
+      <span>3. Tap <strong>Sold Comps</strong></span>
+      <span>·</span>
+      <span>4. <strong>★ Save</strong> keepers</span>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Live Matches &le; $1,000</div>
+      <div class="stat-val" id="stat-total">42</div>
+      <div class="stat-sub">In-stock saddles right now</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Dressage Finds</div>
+      <div class="stat-val">11</div>
+      <div class="stat-sub">Schleese &amp; Bates dressage</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Under $600</div>
+      <div class="stat-val leather">16</div>
+      <div class="stat-sub">Low-risk starter flips</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Shops Scanned</div>
+      <div class="stat-val">13</div>
+      <div class="stat-sub">6,522 listings checked</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">My Watchlist</div>
+      <div class="stat-val" id="stat-saved">0</div>
+      <div class="stat-sub">Saved with ★ button</div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="pills-row" id="filter-pills">
+      <button class="pill active" data-filter="all">All Matches <span class="cnt">42</span></button>
+      <button class="pill" data-filter="dressage">Dressage <span class="cnt">11</span></button>
+      <button class="pill" data-filter="brand:Schleese">Schleese <span class="cnt">7</span></button>
+<button class="pill" data-filter="brand:Bates">Bates <span class="cnt">14</span></button>
+<button class="pill" data-filter="brand:Circle Y">Circle Y <span class="cnt">14</span></button>
+<button class="pill" data-filter="brand:Big Horn">Big Horn <span class="cnt">7</span></button>
+      <button class="pill" data-filter="under600">Under $600 <span class="cnt">16</span></button>
+      <button class="pill star-pill" data-filter="saved">★ My Watchlist <span class="cnt" id="saved-pill-cnt">0</span></button>
+    </div>
+
+    <div class="tools-row">
+      <div class="search-box">
+        <span class="search-ico">&#128269;</span>
+        <input type="text" id="search-input" placeholder="Search seat size (17.5), model (Caprilli, Ostergaard, Flex2), store..." />
+      </div>
+      <div class="right-tools">
+        <button class="restore-btn" id="restore-passed-btn" onclick="restorePassed()">Restore Passed (0)</button>
+        <select class="sort-select" id="sort-select">
+          <option value="price-asc">Sort: Price Low &rarr; High</option>
+          <option value="price-desc">Sort: Price High &rarr; Low</option>
+          <option value="dressage">Sort: Dressage First</option>
+          <option value="brand">Sort: Brand A&ndash;Z</option>
+          <option value="newest">Sort: Newest Listed</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="btn-view-cards" onclick="setView('cards')">Photo Cards</button>
+          <button class="view-btn" id="btn-view-table" onclick="setView('table')">Table</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid" id="cards-grid"></section>
+
+  <section class="table-wrap" id="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:82px;">Photo</th>
+          <th>Saddle &amp; Details</th>
+          <th>Brand</th>
+          <th>Store</th>
+          <th>Ask</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+  </section>
+
+  <div class="empty" id="empty-state">
+    No saddles match that filter right now. Try clearing your search or switching tabs above.
+  </div>
+
+  <footer class="footer">
+    <strong>Consignment Shops Monitored (13):</strong> <a href="https://nwtackconsignment.com" target="_blank" rel="noopener">Northwest Tack Consignment</a> (23) · <a href="https://tacksolutionsaz.com" target="_blank" rel="noopener">Tack Solutions AZ</a> (5) · <a href="https://aikentackexchange.com" target="_blank" rel="noopener">Aiken Tack Exchange</a> (4) · <a href="https://buckscountysaddlery.com" target="_blank" rel="noopener">Bucks County Saddlery</a> (3) · <a href="https://marylandsaddlery.com" target="_blank" rel="noopener">Maryland Saddlery</a> (2) · <a href="https://teskeys.com" target="_blank" rel="noopener">Teskey&#x27;s</a> (2) · <a href="https://farmhousetack.com" target="_blank" rel="noopener">Farm House Tack</a> (1) · <a href="https://goodappleequine.com" target="_blank" rel="noopener">Good Apple Equine</a> (1) · <a href="https://saddleconsignor.com" target="_blank" rel="noopener">The Saddle Consignor</a> (1) · <a href="https://dutchessbridlesaddle.com" target="_blank" rel="noopener">Dutchess Bridle &amp; Saddle</a> (0) · <a href="https://happyhorsetack.com" target="_blank" rel="noopener">Happy Horse Tack Shop</a> (0) · <a href="https://redwoodtack.com" target="_blank" rel="noopener">Redwood Tack</a> (0) · <a href="https://theshowtrunk.com" target="_blank" rel="noopener">The Show Trunk</a> (0)<br/>
+    Want to tune the radar? Tell us anytime—e.g. <em>&ldquo;add Passier, County &amp; Sprenger bits,&rdquo;</em> <em>&ldquo;hide synthetic saddles,&rdquo;</em> or <em>&ldquo;only show 17&quot;&ndash;18&quot; seats.&rdquo;</em>
+  </footer>
+</main>
+
+<script>
+const ITEMS = [{"id": "nwtack:15-big-horn-synthetic-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Big Horn", "title": "15\" Big Horn Synthetic Saddle", "price": 225.0, "compare_at": null, "discipline": "Western", "is_dressage": false, "seat": "15\" Seat", "features": ["Synthetic / Cordura"], "snippet": "This is a used and still in good condition big horn synthetic saddle. This saddle has been well loved but still has lots of rides left! This saddle comes equipped with a latigo. · 15\" Seat · SQHB tree…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/1000060592.jpg?v=1796242566", "url": "https://nwtackconsignment.com/products/15-big-horn-synthetic-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Big+Horn+Synthetic+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-12-02"}, {"id": "nwtack:16-bates-haute-ecole-close-contact-dressage-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "16\" Bates Haute Ecole Close Contact Dressage Saddle", "price": 300.0, "compare_at": null, "discipline": "Dressage", "is_dressage": true, "seat": "16\" Seat", "features": ["Leather"], "snippet": "This 16\" Bates Haute Ecole Close Contact Dressage Saddle is in great used condition. It Features buffalo leather on the seat on flaps with smaller thigh blocks to help stabilized the leg without confi…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_33d4e424-57e1-4896-b289-a498a8835b8e.jpg?v=1786060493", "url": "https://nwtackconsignment.com/products/16-bates-haute-ecole-close-contact-dressage-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Haute+Ecole+Close+dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-08-06"}, {"id": "nwtack:15-circle-y-vintage-ranch-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Circle Y", "title": "15\" Circle Y Vintage Ranch Saddle", "price": 300.0, "compare_at": 400.0, "discipline": "Western · Ranch / Roping", "is_dressage": false, "seat": "15\" Seat", "features": ["Vintage"], "snippet": "This is a vintage Circle Y Ranch Saddle in fair used condition. This saddle does show some wear, including some fleece missing near the front. However, this fella still has lots of miles left in it. I…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_fbfe42e1-f579-442a-95b5-3383adfcf001.jpg?v=1784225339", "url": "https://nwtackconsignment.com/products/15-circle-y-vintage-ranch-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Vintage+Ranch+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-07-15"}, {"id": "nwtack:17-5-chs-by-schleese-arthur-kottas-dressage-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Schleese", "title": "17.5\" CHS by Schleese Arthur Kottas Dressage Saddle", "price": 350.0, "compare_at": null, "discipline": "Dressage", "is_dressage": true, "seat": "17.5\" Seat", "features": ["Haflinger / Wide"], "snippet": "This is a CHS by Schleese Arthur Kottas Dressage Saddle in good used condition. This saddle comes equipped with a nylon saddle cover. · 17.5\" seat · 4 fit (around a medium wide Tree) · 16\" flap · 5.5\"…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_da514222-9930-40ac-b9e3-467e73a97724.jpg?v=1781291627", "url": "https://nwtackconsignment.com/products/17-5-chs-by-schleese-arthur-kottas-dressage-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Schleese+CHS+by+Arthur+dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-06-12"}, {"id": "nwtack:18-bates-caprilli-close-contact-jump", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "18\" Bates Caprilli Close Contact Jump", "price": 399.0, "compare_at": null, "discipline": "Jump / Close Contact", "is_dressage": false, "seat": "18\" Seat", "features": ["CAIR"], "snippet": "This is a Bates Caprilli close contact jumping saddle in schooling condition. This saddle does have some staining, but would be a fine schooling or intro saddle. It features an exchangeable gullet sys…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/1000058103.jpg?v=1795387521", "url": "https://nwtackconsignment.com/products/18-bates-caprilli-close-contact-jump", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Close+Contact+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-11-22"}, {"id": "nwtack:18-schleese-chb-dressage-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Schleese", "title": "18\" Schleese CHB Dressage Saddle", "price": 400.0, "compare_at": 500.0, "discipline": "Dressage", "is_dressage": true, "seat": "18\" Seat", "features": ["Leather"], "snippet": "This Schleese CHB Dressage Saddle has been well cared for and is in good used condition, with soft supple leather. It features Fair Panels, that can be adjusted with a bike air pump. It comes with a s…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_af18df2f-c2ad-4d82-94ef-b0da55abfc56.jpg?v=1774207383", "url": "https://nwtackconsignment.com/products/18-schleese-chb-dressage-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Schleese+CHB+Dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-03-22"}, {"id": "tacksolutions:big-horn-endurance-seat-size-16-black-leather-6-1-4-pleasure-saddle", "store": "Tack Solutions AZ", "store_id": "tacksolutions", "region": "AZ", "brand": "Big Horn", "title": "Big Horn Endurance Seat Size 16\" Black Leather 6 1/4\" Pleasure Saddle", "price": 499.99, "compare_at": 1046.93, "discipline": "Endurance / Aussie", "is_dressage": false, "seat": "16\" Seat", "features": ["Leather"], "snippet": "Brand = Big Horn · Model = Endurance · Seat Size = 16\" · Color = Black · Material = Leather · Gullet Size = 6 1/4\" · Condition = USED Excellent · Item Number: 8910-5 · Item ID: 147954 · Category: Plea…", "image": "https://cdn.shopify.com/s/files/1/1530/0219/files/d6db24dd9037a2c6210d902d3fb30d3c.jpg?v=1787352351", "url": "https://tacksolutionsaz.com/products/big-horn-endurance-seat-size-16-black-leather-6-1-4-pleasure-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Big+Horn+Endurance+Black+Leather+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-08-21"}, {"id": "nwtack:17-bates-caprilli-general-purpose-english-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "17\" Bates Caprilli General Purpose English Saddle", "price": 500.0, "compare_at": null, "discipline": "All Purpose", "is_dressage": false, "seat": "17\" Seat", "features": ["CAIR", "Clearance / Sale"], "snippet": "This is a Bates Caprilli general purpose english saddle in good used condition. This saddle features an exchangeable gullet system and CAIR panels to fit a large variety of horses. We did note that it…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_4d108c88-9fea-424a-9ee6-bdcce0f8d590.jpg?v=1789931183", "url": "https://nwtackconsignment.com/products/17-bates-caprilli-general-purpose-english-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+General+Purpose+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-09-20"}, {"id": "nwtack:17-5-bates-caprilli-dressage-coat", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "17.5\" Bates Caprilli Dressage Saddle", "price": 500.0, "compare_at": 799.0, "discipline": "Dressage", "is_dressage": true, "seat": "17.5\" Seat", "features": ["CAIR", "Haflinger / Wide"], "snippet": "This is a Bates Caprilli Dressage Saddle in good used condition. This saddle features CAIR panels and an exchangeable gullet system. It comes equipped with a red fleece Bates saddle cover. · 17.5\" sea…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_49dff81f-003a-47fc-b7ac-b05db31d9d37.jpg?v=1754267343", "url": "https://nwtackconsignment.com/products/17-5-bates-caprilli-dressage-coat", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2025-08-03"}, {"id": "nwtack:15-5-circle-y-western-equitation-show-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Circle Y", "title": "15.5\" Circle Y Western Equitation Show Saddle", "price": 500.0, "compare_at": null, "discipline": "Western · Show / Pleasure", "is_dressage": false, "seat": "15.5\" Seat", "features": ["Silver Trim"], "snippet": "This is a Circle Y Western Equitation Show Saddle in fiar used condition. This saddle features attractive floral tooling and sterling silver accents. It comes equipped with a latigo and off billet. · …", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_dc8dce4e-9d14-447b-ab39-f7817853d7ac.jpg?v=1792786949", "url": "https://nwtackconsignment.com/products/15-5-circle-y-western-equitation-show-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Western+Equitation+Show+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-08-16"}, {"id": "maryland:16-5-bates-caprilli-adjustable-used-hunter-jumper-saddle", "store": "Maryland Saddlery", "store_id": "maryland", "region": "MD", "brand": "Bates", "title": "16.5\" Bates Caprilli Adjustable Used Hunter/Jumper Saddle", "price": 550.0, "compare_at": null, "discipline": "Jump / Close Contact", "is_dressage": false, "seat": "16.5\" Seat", "features": ["Adjustable Tree"], "snippet": "16.5\" Bates Caprilli Adjustable Used Hunter/Jumper Saddle: Stamped V0511108-42F (42cm seat, forward flap). Features velcro for front and back blocks, includes front blocks and has the red (wide) gulle…", "image": "https://cdn.shopify.com/s/files/1/2619/2642/files/f021d8449058efe3449579660628b29b_435039a1-1aec-4b14-b33e-13ed066cbb8b.jpg?v=1790005168", "url": "https://marylandsaddlery.com/products/16-5-bates-caprilli-adjustable-used-hunter-jumper-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Adjustable+Hunter+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-08-15"}, {"id": "bucks:16-5-bates-caprelli-close-contact-saddle-08511", "store": "Bucks County Saddlery", "store_id": "bucks", "region": "PA", "brand": "Bates", "title": "16.5\" Bates Caprilli Close Contact Saddle   08511", "price": 575.0, "compare_at": null, "discipline": "Jump / Close Contact", "is_dressage": false, "seat": "16.5\" Seat", "features": [], "snippet": "16.5\" Bates Caprilli Close Contact Saddle · Comes with Cover", "image": "https://cdn.shopify.com/s/files/1/0276/9731/5892/files/08511_Side.jpg?v=1750282975", "url": "https://buckscountysaddlery.com/products/16-5-bates-caprelli-close-contact-saddle-08511", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Close+Contact+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2025-12-12"}, {"id": "teskeys:13-used-marlene-eddelson-circle-y-barrel-saddle", "store": "Teskey's", "store_id": "teskeys", "region": "TX", "brand": "Circle Y", "title": "13\" USED CIRCLE Y MARLENE EDDLEMAN BARREL TROPHY SADDLE", "price": 595.0, "compare_at": null, "discipline": "Western · Barrel", "is_dressage": false, "seat": "13\" Seat", "features": [], "snippet": "This used 13\" Circle Y Marlene Eddleman barrel trophy saddle comes in a heavy oil basketweave tooling with a padded seat. For more information call a saddle salesman today at 888-955-2955. · ADDITIONA…", "image": "https://cdn.shopify.com/s/files/1/0130/8540/9344/files/DSC_6554_4a6c1bb7-d624-4b04-a1eb-b2f132b6de20.jpg?v=1794613178", "url": "https://teskeys.com/products/13-used-marlene-eddelson-circle-y-barrel-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+MARLENE+EDDLEMAN+BARREL+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-11-13"}, {"id": "nwtack:15-5-big-horn-equitation-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Big Horn", "title": "15.5\" Big Horn Equitation Saddle", "price": 599.0, "compare_at": 699.0, "discipline": "Western · Show / Pleasure", "is_dressage": false, "seat": "15.5\" Seat", "features": ["Silver Trim", "Clearance / Sale"], "snippet": "This Big Horn equitation saddle is in good used condition. It features stunning silver plating on the cantle, pommel, and skirts. It comes with a latigo and off billet. This saddle is ready for show s…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_96f2bf1b-5ec0-4407-ad8b-d922d5ad015f.jpg?v=1782503835", "url": "https://nwtackconsignment.com/products/15-5-big-horn-equitation-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Big+Horn+Equitation+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-06-25"}, {"id": "tacksolutions:bates-seat-size-16-black-synthetic-adjustable-used-good-aussie-saddle", "store": "Tack Solutions AZ", "store_id": "tacksolutions", "region": "AZ", "brand": "Bates", "title": "Bates Seat Size 16\" Black Synthetic Adjustable USED Good Aussie Saddle", "price": 599.99, "compare_at": null, "discipline": "Endurance / Aussie", "is_dressage": false, "seat": "16\" Seat", "features": ["Adjustable Tree", "Synthetic / Cordura"], "snippet": "pilling, older model, has red (wide) plate in and comes with the rest of the Easy Change gullet system ($138.99 new) · Brand = Bates · Seat Size = 16\" · Color = Black · Material = Synthetic · Gullet S…", "image": "https://cdn.shopify.com/s/files/1/1530/0219/files/f9ab360b4ce3fcedf77de3c3d5101d3a.jpg?v=1791580500", "url": "https://tacksolutionsaz.com/products/bates-seat-size-16-black-synthetic-adjustable-used-good-aussie-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Black+Synthetic+Adjustable+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-10-09"}, {"id": "nwtack:18-schleese-ostergaard-dressage-saddle-1", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Schleese", "title": "18\" Schleese Ostergaard Dressage Saddle", "price": 600.0, "compare_at": 700.0, "discipline": "Dressage", "is_dressage": true, "seat": "18\" Seat", "features": ["Clearance / Sale"], "snippet": "This is a Schleese Ostergaard Dressage Saddle in good used condition. This saddle features a generous thigh block, and a deep padded seat. It features velcro thigh blocks to perfect the fit for the ri…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_78e41fbf-0938-4349-9d1f-bf280f4be465.jpg?v=1781995768", "url": "https://nwtackconsignment.com/products/18-schleese-ostergaard-dressage-saddle-1", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Schleese+Ostergaard+Dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-06-20"}, {"id": "nwtack:16-circle-y-high-horse-highbank-cordura-trail-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Circle Y", "title": "16\" Circle Y High Horse Highbank Cordura Trail Saddle", "price": 650.0, "compare_at": 1499.0, "discipline": "Western · Trail", "is_dressage": false, "seat": "16\" Seat", "features": ["Synthetic / Cordura"], "snippet": "This is a Circle Y High Horse Highbank Cordura Trail Saddle in good used condition. It does have some scratches and scuffs from it's time on the trails, but is otherwise in great usable shape. It come…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/1000057006.jpg?v=1793562304", "url": "https://nwtackconsignment.com/products/16-circle-y-high-horse-highbank-cordura-trail-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+High+Horse+Highbank+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-11-01"}, {"id": "tacksolutions:circle-y-equitation-seat-size-14-5-dark-oiled-leather-7-1-2-pleasure-saddle", "store": "Tack Solutions AZ", "store_id": "tacksolutions", "region": "AZ", "brand": "Circle Y", "title": "Circle Y Equitation Seat Size 14.5\" Dark Oiled Leather 7 1/2 Pleasure Saddle", "price": 699.99, "compare_at": null, "discipline": "Western · Show / Pleasure", "is_dressage": false, "seat": "14.5\" Seat", "features": ["Leather"], "snippet": "w/ breast collar · Brand = Circle Y · Model = Equitation · Seat Size = 14.5\" · Color = Dark Oiled · Material = Leather · Gullet Size = 7 1/2 · Tooling = Floral · Skirt Length = 26.5\" · Condition = USE…", "image": "https://cdn.shopify.com/s/files/1/1530/0219/files/27b969422164d77fdd5468e000480a6b_b64c0a4c-d5dd-49f7-a1bf-79136483a3fb.jpg?v=1787597149", "url": "https://tacksolutionsaz.com/products/circle-y-equitation-seat-size-14-5-dark-oiled-leather-7-1-2-pleasure-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Equitation+Dark+Oiled+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-08-24"}, {"id": "aikentack:2000-schleese-jes-advanced-dressage-saddle-17-seat-m-mw-tree-wool-flocked-panels", "store": "Aiken Tack Exchange", "store_id": "aikentack", "region": "SC", "brand": "Schleese", "title": "2000 Schleese JES Advanced Dressage Saddle, 17\" Seat, M/MW Tree, Wool Flocked Panels", "price": 699.99, "compare_at": null, "discipline": "Dressage", "is_dressage": true, "seat": "17\" Seat", "features": ["Wool Flocked"], "snippet": "2000 Schleese JES Advanced Dressage Saddle, 17\" Seat, M/MW Tree, Wool Flocked Panels · Item Number = 5532-28 · Brand = Schleese · Model = JES Advanced · Seat = 17\" · Tree = Medium/Medium Wide (this sa…", "image": "https://cdn.shopify.com/s/files/1/1965/5053/files/e1098e40832866cd1f5eda432d0cbf69.jpg?v=1753066675", "url": "https://aikentackexchange.com/products/2000-schleese-jes-advanced-dressage-saddle-17-seat-m-mw-tree-wool-flocked-panels", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Schleese+JES+Advanced+Dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2025-07-17"}, {"id": "farmhouse:bates-caprilli-16-5-used-close-contact-saddle", "store": "Farm House Tack", "store_id": "farmhouse", "region": "SC", "brand": "Bates", "title": "Bates Caprilli 16.5” Used Close Contact Saddle", "price": 700.0, "compare_at": null, "discipline": "Jump / Close Contact", "is_dressage": false, "seat": "16.5\" Seat", "features": [], "snippet": "Check out this used Bates Caprilli Close Contact Saddle with a 16.5\" seat, ready for its next ride! Designed with a classic close contact shape, this saddle is a nice option for riders looking for an …", "image": "https://cdn.shopify.com/s/files/1/0310/2179/3325/files/9a5639da-6515-4a15-a50d-dd06f4e889a0.png?v=1790357915", "url": "https://farmhousetack.com/products/bates-caprilli-16-5-used-close-contact-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Close+Contact+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-09-25"}, {"id": "bucks:copy-of-16-circle-y-western-saddle-08092", "store": "Bucks County Saddlery", "store_id": "bucks", "region": "PA", "brand": "Circle Y", "title": "16\" Circle Y Richard Strake Western Saddle 08050", "price": 700.0, "compare_at": null, "discipline": "Western · Trail", "is_dressage": false, "seat": "16\" Seat", "features": [], "snippet": "08050 · Richard Strake · tie straps", "image": "https://cdn.shopify.com/s/files/1/0276/9731/5892/products/08050_bf771b38-0bd9-45af-9a4d-4a660b82cc58.jpg?v=1668797312", "url": "https://buckscountysaddlery.com/products/copy-of-16-circle-y-western-saddle-08092", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Richard+Strake+Western+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2024-06-14"}, {"id": "tacksolutions:circle-y-reiner-seat-size-16-med-oil-leather-7-floral-pleasure-saddle", "store": "Tack Solutions AZ", "store_id": "tacksolutions", "region": "AZ", "brand": "Circle Y", "title": "Circle Y Cutter Seat Size 16\" Med. Oil Leather 7\" Floral Pleasure Saddle", "price": 749.99, "compare_at": null, "discipline": "Western · Cutting", "is_dressage": false, "seat": "16\" Seat", "features": ["Leather"], "snippet": "2003, Cutting and reining saddle, w/ back cinch. repair on right fender, needs refleecing at some point · Brand = Circle Y · Model = Cutter · Seat Size = 16\" · Color = Med. Oil · Material = Leather · …", "image": "https://cdn.shopify.com/s/files/1/1530/0219/files/780527fda3590f134f5f8cc4d945f052_0ad8c51d-9674-4321-9d04-afceeb98b988.jpg?v=1788031158", "url": "https://tacksolutionsaz.com/products/circle-y-reiner-seat-size-16-med-oil-leather-7-floral-pleasure-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Cutter+Med+Oil+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-08-29"}, {"id": "nwtack:16-5-bates-caprilli-close-contact-jump-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "16.5\" Bates Caprilli Close Contact Jump Saddle", "price": 750.0, "compare_at": null, "discipline": "Jump / Close Contact", "is_dressage": false, "seat": "16.5\" Seat", "features": ["CAIR", "Leather"], "snippet": "This is a Bates Caprilli close contact jumping saddle in good used condition. This saddle does have some discoloration, but the leather still feels soft and supple. It comes equipped with 5 gullet bar…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_d363cb05-1c3b-4872-86c5-5745c5f77148.jpg?v=1784163094", "url": "https://nwtackconsignment.com/products/16-5-bates-caprilli-close-contact-jump-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Close+Contact+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-07-15"}, {"id": "maryland:18-bates-adjustable-tree-used-all-purpose-saddle", "store": "Maryland Saddlery", "store_id": "maryland", "region": "MD", "brand": "Bates", "title": "18\" Bates adjustable tree used all purpose saddle", "price": 750.0, "compare_at": null, "discipline": "All Purpose", "is_dressage": false, "seat": "18\" Seat", "features": ["Adjustable Tree"], "snippet": "18\" Bates adjustable tree used all purpose saddle · LOCATION = BUTLER · SADDLE BRAND = BATES · SADDLE SIZE = 18\" · TREE SIZE = MEDIUM · DOT TO DOT = ADJUSTABLE · FLAP LENGTH = 15 · FLAP WIDTH = 14.5 ·…", "image": "https://cdn.shopify.com/s/files/1/2619/2642/files/f88d1ae4e9d6877a04f2638a65bcc339.jpg?v=1790613859", "url": "https://marylandsaddlery.com/products/18-bates-adjustable-tree-used-all-purpose-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+adjustable+tree+all+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-09-28"}, {"id": "saddleconsignor:16-big-horn-haflinger-western-trail-saddle-model-1579-copy", "store": "The Saddle Consignor", "store_id": "saddleconsignor", "region": "MD", "brand": "Big Horn", "title": "15.5” Big Horn Haflinger Western Trail Saddle Model 295", "price": 750.0, "compare_at": 1216.0, "discipline": "Western · Trail", "is_dressage": false, "seat": "15.5\" Seat", "features": ["Haflinger / Wide"], "snippet": "15.5” Big Horn Haflinger Western Trail Saddle Model 295 · Tree: Haflinger bars designed to fit the Haflinger. · Cantle: 4\". · Seat: 15 1/2\" grain out, padded. · Horn: 2 1/2\" x 2 3/4\". · Gullet Width: …", "image": "https://cdn.shopify.com/s/files/1/0650/9120/7325/files/BAC31350-8288-49FA-8F7A-E0D7B8B29D2A.jpg?v=1790698721", "url": "https://saddleconsignor.com/products/16-big-horn-haflinger-western-trail-saddle-model-1579-copy", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Big+Horn+Haflinger+Western+Trail+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-09-29"}, {"id": "tacksolutions:circle-y-park-and-trail-seat-size-16-walnut-cordura-6-5-floral-pleasure-saddle", "store": "Tack Solutions AZ", "store_id": "tacksolutions", "region": "AZ", "brand": "Circle Y", "title": "Circle Y Park And Trail Seat Size 16\" Walnut Cordura 6.5\" Floral Pleasure Saddle", "price": 799.99, "compare_at": null, "discipline": "Western · Show / Pleasure", "is_dressage": false, "seat": "16\" Seat", "features": ["Synthetic / Cordura"], "snippet": "04 Tree, John Wayne Signature addition, 90 degree bar angle. Original fenders come with it, has other leather fenders on currently. · Brand = Circle Y · Model = Park And Trail · Seat Size = 16\" · Colo…", "image": "https://cdn.shopify.com/s/files/1/1530/0219/files/08e3bb7a17bb662aa28c929a4ccfa16a.jpg?v=1793137733", "url": "https://tacksolutionsaz.com/products/circle-y-park-and-trail-seat-size-16-walnut-cordura-6-5-floral-pleasure-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Park+And+Trail+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-10-27"}, {"id": "nwtack:17-5-bates-caprilli-close-contact-jump-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "17.5\" Bates Caprilli Close Contact Jump Saddle", "price": 800.0, "compare_at": null, "discipline": "Jump / Close Contact", "is_dressage": false, "seat": "17.5\" Seat", "features": ["Leather"], "snippet": "This is a Bates Caprilli Close Contact Jump Saddle in good used condition. It has a few minor scuffs and scratches, but the leather is still soft and supple. It comes equipped with velcro knee blocks …", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/1000058558.jpg?v=1795888598", "url": "https://nwtackconsignment.com/products/17-5-bates-caprilli-close-contact-jump-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Close+Contact+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-11-27"}, {"id": "nwtack:17-5-bates-caprilli-dressage-saddle-1", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "17.5\" Bates Caprilli Dressage Saddle", "price": 800.0, "compare_at": null, "discipline": "Dressage", "is_dressage": true, "seat": "17.5\" Seat", "features": ["CAIR"], "snippet": "This is a Bates Caprilli dressage saddle in good used condition. This saddle shows regular signs of wear including minor nicks and scratches. It features an exchangeable gullet system and CAIR panels.…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_955a4a3e-3383-4abc-b3ee-b79df808660b.jpg?v=1791571462", "url": "https://nwtackconsignment.com/products/17-5-bates-caprilli-dressage-saddle-1", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-10-09"}, {"id": "nwtack:16-circle-y-equitation-saddle-1", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Circle Y", "title": "16\" Circle Y Equitation Saddle", "price": 800.0, "compare_at": null, "discipline": "Western · Show / Pleasure", "is_dressage": false, "seat": "16\" Seat", "features": ["Leather"], "snippet": "This 16\" Circle Y Equitation Saddle is in great used condition. This saddle despite its age is still looking good. The leather is soft and supple with Floral tooling. This saddle could use a good clea…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/1000059943.jpg?v=1795135365", "url": "https://nwtackconsignment.com/products/16-circle-y-equitation-saddle-1", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Equitation+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-11-19"}, {"id": "nwtack:15-circle-y-the-proven-rampage-barrel-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Circle Y", "title": "15\" Circle Y The Proven Rampage Barrel Saddle", "price": 850.0, "compare_at": null, "discipline": "Western · Barrel", "is_dressage": false, "seat": "15\" Seat", "features": [], "snippet": "This is a Circle Y The Proven Rampage Barrel Racing saddle in good used condition. This seat and tree size combination sells FAST so don't wait to add this one to your cart! · 15\" seat · 7\" gullet · W…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/1000057666.jpg?v=1794770155", "url": "https://nwtackconsignment.com/products/15-circle-y-the-proven-rampage-barrel-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+The+Proven+Rampage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-11-15"}, {"id": "bucks:18-schleese-hk-dressage-saddle-08705", "store": "Bucks County Saddlery", "store_id": "bucks", "region": "PA", "brand": "Schleese", "title": "18\" Schleese HK Dressage Saddle  08705", "price": 850.0, "compare_at": null, "discipline": "Dressage", "is_dressage": true, "seat": "18\" Seat", "features": ["Wool Flocked", "Haflinger / Wide"], "snippet": "08705 · 18\" Schleese HK Dressage · Wool flocked · Wide tree · Long Billets · 17\" flap · Dee savers", "image": "https://cdn.shopify.com/s/files/1/0276/9731/5892/files/08705_Side.jpg?v=1787340784", "url": "https://buckscountysaddlery.com/products/18-schleese-hk-dressage-saddle-08705", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Schleese+HK+Dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-08-21"}, {"id": "nwtack:17-5-bates-caprilli-dressage-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "17.5\" Bates Caprilli Dressage Saddle", "price": 900.0, "compare_at": null, "discipline": "Dressage", "is_dressage": true, "seat": "17.5\" Seat", "features": ["CAIR"], "snippet": "This is a Bates Caprilli Dressage Saddle in good useed condition. This saddle features an exchangeable gullet system and CAIR panels. It comes equipped with a bates cover, leathers, irons, and a total…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_6ee7c026-f824-4208-afbb-2f754c530baa.jpg?v=1773274477", "url": "https://nwtackconsignment.com/products/17-5-bates-caprilli-dressage-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Dressage+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-03-11"}, {"id": "nwtack:19-bates-caprilli-close-contact-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Bates", "title": "19\" Bates Caprilli Close Contact Saddle", "price": 900.0, "compare_at": null, "discipline": "Jump / Close Contact", "is_dressage": false, "seat": "19\" Seat", "features": ["Adjustable Tree"], "snippet": "This Bates Caprilli Close Contact Saddle is an older model that has been well cared for and is in good used condition. It features an exchangeable gullet system, and comes with leathers and irons. · S…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_0bec9ec9-e992-4af1-8bf7-b91b1b222095.jpg?v=1778274152", "url": "https://nwtackconsignment.com/products/19-bates-caprilli-close-contact-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Bates+Caprilli+Close+Contact+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-05-08"}, {"id": "nwtack:17-big-horn-reining-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Big Horn", "title": "17\" Big Horn Reining Saddle", "price": 900.0, "compare_at": 1953.0, "discipline": "Western · Reining", "is_dressage": false, "seat": "17\" Seat", "features": [], "snippet": "This is a Big Horn Reinig Saddle in excellent used condition. This saddle looks to have only been used lightly before being stored inside. It comes equipped with a latigo and off billet. · 17\" seat · …", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_8924b529-dfaa-49dd-a13b-d626cf28f5a5.jpg?v=1791757807", "url": "https://nwtackconsignment.com/products/17-big-horn-reining-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Big+Horn+Reining+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-10-11"}, {"id": "nwtack:16-circle-y-western-equitation-show-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Circle Y", "title": "16\" Circle Y Western Equitation Show Saddle", "price": 950.0, "compare_at": null, "discipline": "Western · Show / Pleasure", "is_dressage": false, "seat": "16\" Seat", "features": ["Silver Trim", "Haflinger / Wide", "Vintage", "Leather"], "snippet": "This is a vintage Circle Y western equitation show saddle in excellent used condition. This saddle features stunning sterling silver and floral tooling. We did note that it is missing the two tiny con…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/rn-image_picker_lib_temp_80e31f73-dcea-4ba4-95c2-1fe82a214519.jpg?v=1787772030", "url": "https://nwtackconsignment.com/products/16-circle-y-western-equitation-show-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Western+Equitation+Show+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-08-26"}, {"id": "teskeys:16-5-used-circle-y-cutting-saddle", "store": "Teskey's", "store_id": "teskeys", "region": "TX", "brand": "Circle Y", "title": "16.5\" USED CIRCLE Y CUTTING SADDLE", "price": 995.0, "compare_at": null, "discipline": "Western · Cutting", "is_dressage": false, "seat": "16.5\" Seat", "features": [], "snippet": "This used 16.5\" Circle Y cutting saddle comes in a heavy oil floral tooling with a padded seat. For more information call a saddle salesman today at 888-955-2955. · ADDITIONAL: REAR FLANK INCLUDED · *…", "image": "https://cdn.shopify.com/s/files/1/0130/8540/9344/files/DSC_1811_95027055-d756-48ed-896f-fbac5bb3bbbb.jpg?v=1796405256", "url": "https://teskeys.com/products/16-5-used-circle-y-cutting-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+CUTTING+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-12-04"}, {"id": "nwtack:14-big-horn-barrel-racing-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Big Horn", "title": "14\" Big Horn Barrel Racing Saddle", "price": 999.0, "compare_at": 1717.0, "discipline": "Western · Barrel", "is_dressage": false, "seat": "14\" Seat", "features": [], "snippet": "This is a Big Horn Barrel Racing saddle in good used condition. This saddle features attractive floral tooling with basketweave stamping. It comes equipped with a latigo and off billet. · 14\" seat (pa…", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/1000057578.jpg?v=1794688139", "url": "https://nwtackconsignment.com/products/14-big-horn-barrel-racing-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Big+Horn+Barrel+Racing+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-11-14"}, {"id": "aikentack:big-horn-1942-western-saddle-15-seat-regular-tree-semi-qh-bars", "store": "Aiken Tack Exchange", "store_id": "aikentack", "region": "SC", "brand": "Big Horn", "title": "Big Horn 1942 Western Show Saddle, 15\" Seat, Regular Tree - Semi QH Bars", "price": 999.99, "compare_at": null, "discipline": "Western · Show / Pleasure", "is_dressage": false, "seat": "15\" Seat", "features": [], "snippet": "Big Horn 1942 Western Show Saddle, 15\" Seat, Regular Tree - Semi QH Bars · More Pics Coming Soon!! Full set of 20 photos will be uploaded ASAP!! · Item Number = 9246-19 · Brand = Big Horn · Model = We…", "image": "https://cdn.shopify.com/s/files/1/1965/5053/files/36c22a09d761c7381e2811d33d55a893.jpg?v=1754186745", "url": "https://aikentackexchange.com/products/big-horn-1942-western-saddle-15-seat-regular-tree-semi-qh-bars", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Big+Horn+Western+Show+Seat+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2025-05-12"}, {"id": "goodapple:high-horse-by-circle-y-big-rock-19-w-black-2019-western-trail-saddle", "store": "Good Apple Equine", "store_id": "goodapple", "region": "GA", "brand": "Circle Y", "title": "High Horse by Circle Y Big Rock 19\" W Black 2019 Western Trail Saddle", "price": 999.99, "compare_at": 1599.99, "discipline": "Western · Trail", "is_dressage": false, "seat": "19\" Seat", "features": ["Haflinger / Wide", "Synthetic / Cordura"], "snippet": "Big Rock Trail Saddle. Wide Tree. Light Weight: 1/2 Cordura, 1/2 Leather. Weighs Approx. 26 pounds. Model 6923. 2019. Great Condition. Custom Ordered So Has Spring Willow Tooling from Model 6913, not …", "image": "https://cdn.shopify.com/s/files/1/0613/3304/5385/files/c253175dd70fab201fb83bfd0eddbcf6.jpg?v=1796244515", "url": "https://goodappleequine.com/products/high-horse-by-circle-y-big-rock-19-w-black-2019-western-trail-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+High+Horse+by+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-12-02"}, {"id": "aikentack:2000-schleese-chb-dressage-saddle-17-5-seat-mw-w-tree-wool-flocked-panels", "store": "Aiken Tack Exchange", "store_id": "aikentack", "region": "SC", "brand": "Schleese", "title": "2000 Schleese CHB Dressage Saddle, 17.5\" Seat, MW/W Tree, Wool Flocked Panels", "price": 999.99, "compare_at": null, "discipline": "Dressage", "is_dressage": true, "seat": "17.5\" Seat", "features": ["Wool Flocked"], "snippet": "2000 Schleese CHB Dressage Saddle, 17.5\" Seat, MW/W Tree, Wool Flocked Panels · Item Number = 3739-3 · Brand = Schleese · Model = CHB Dressage · Seat = 17.5\" · Tree = Medium Wide/Wide (this saddle is …", "image": "https://cdn.shopify.com/s/files/1/1965/5053/files/ef336a41d238df15924d13361dbb5261.jpg?v=1757994528", "url": "https://aikentackexchange.com/products/2000-schleese-chb-dressage-saddle-17-5-seat-mw-w-tree-wool-flocked-panels", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Schleese+CHB+Dressage+Seat+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2025-09-15"}, {"id": "aikentack:2005-schleese-derby-dressage-saddle-17-5-seat-adjustable-adaptree-wool-flocked-panels-1", "store": "Aiken Tack Exchange", "store_id": "aikentack", "region": "SC", "brand": "Schleese", "title": "2005 Schleese Derby Dressage Saddle, 17.5\" Seat, Adjustable AdapTree, Wool Flocked Panels", "price": 999.99, "compare_at": null, "discipline": "Dressage", "is_dressage": true, "seat": "17.5\" Seat", "features": ["Adjustable Tree", "Wool Flocked"], "snippet": "2005 Schleese Derby Dressage Saddle, 17.5\" Seat, Adjustable AdapTree, Wool Flocked Panels · Item Number = 6287-3 · Brand = Schleese · Model = Derby · Seat = 17.5\" · Tree = AdapTree is adjustable by Sc…", "image": "https://cdn.shopify.com/s/files/1/1965/5053/files/e400d78e8eb408dcee883ae8454ade42_81303b0f-0ffb-435e-8f56-e7899ea4ddb5.jpg?v=1782447669", "url": "https://aikentackexchange.com/products/2005-schleese-derby-dressage-saddle-17-5-seat-adjustable-adaptree-wool-flocked-panels-1", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Schleese+Derby+Dressage+Seat+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-06-26"}, {"id": "nwtack:16-circle-y-viking-silver-equitaiton-show-saddle", "store": "Northwest Tack Consignment", "store_id": "nwtack", "region": "OR", "brand": "Circle Y", "title": "16\" Circle Y Viking Silver Equitaiton Show Saddle", "price": 1000.0, "compare_at": null, "discipline": "Western · Show / Pleasure", "is_dressage": false, "seat": "16\" Seat", "features": ["Silver Trim"], "snippet": "This is a Circle Y Viking Silver Equitaiton Show Saddle in good used condition. This saddle features attractive viking style silver and floral tooling. It has silver ferrule tassles hanging from some …", "image": "https://cdn.shopify.com/s/files/1/0065/4540/8047/files/1000058399.jpg?v=1795813706", "url": "https://nwtackconsignment.com/products/16-circle-y-viking-silver-equitaiton-show-saddle", "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=Circle+Y+Viking+Silver+Equitaiton+saddle&LH_Sold=1&LH_Complete=1&_sop=13", "date": "2026-11-27"}];
+const STORAGE_SAVED = 'tres_tack_radar_saved_v1';
+const STORAGE_PASSED = 'tres_tack_radar_passed_v1';
+
+function safeLoad(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+}
+let savedIds = new Set(safeLoad(STORAGE_SAVED));
+let passedIds = new Set(safeLoad(STORAGE_PASSED));
+let currentFilter = 'all';
+let currentView = 'cards';
+
+function persist() {
+  try {
+    localStorage.setItem(STORAGE_SAVED, JSON.stringify([...savedIds]));
+    localStorage.setItem(STORAGE_PASSED, JSON.stringify([...passedIds]));
+  } catch (e) {}
+}
+
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function brandClass(b) {
+  return 'brand-' + b.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
+function fmtPrice(p) {
+  return '$' + Number(p).toLocaleString('en-US', { maximumFractionDigits: Number(p) % 1 === 0 ? 0 : 2 });
+}
+
+function toggleSave(id) {
+  if (savedIds.has(id)) savedIds.delete(id);
+  else savedIds.add(id);
+  persist();
+  render();
+}
+
+function passItem(id) {
+  passedIds.add(id);
+  savedIds.delete(id);
+  persist();
+  render();
+}
+
+function restorePassed() {
+  passedIds.clear();
+  persist();
+  render();
+}
+
+function setView(v) {
+  currentView = v;
+  document.getElementById('btn-view-cards').classList.toggle('active', v === 'cards');
+  document.getElementById('btn-view-table').classList.toggle('active', v === 'table');
+  document.getElementById('cards-grid').style.display = v === 'cards' ? 'grid' : 'none';
+  document.getElementById('table-wrap').style.display = v === 'table' ? 'block' : 'none';
+}
+
+function getFiltered() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  const sortMode = document.getElementById('sort-select').value;
+
+  let list = ITEMS.filter(it => {
+    if (passedIds.has(it.id)) return false;
+    if (currentFilter === 'dressage' && !it.is_dressage) return false;
+    if (currentFilter === 'under600' && it.price > 600) return false;
+    if (currentFilter === 'saved' && !savedIds.has(it.id)) return false;
+    if (currentFilter.startsWith('brand:')) {
+      const b = currentFilter.slice(6);
+      if (it.brand !== b) return false;
+    }
+    if (q) {
+      const hay = (it.title + ' ' + it.brand + ' ' + it.store + ' ' + it.discipline + ' ' + it.seat + ' ' + (it.features || []).join(' ') + ' ' + it.snippet).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortMode === 'price-asc') return a.price - b.price;
+    if (sortMode === 'price-desc') return b.price - a.price;
+    if (sortMode === 'dressage') {
+      if (a.is_dressage !== b.is_dressage) return a.is_dressage ? -1 : 1;
+      return a.price - b.price;
+    }
+    if (sortMode === 'brand') return a.brand.localeCompare(b.brand) || a.price - b.price;
+    if (sortMode === 'newest') return (b.date || '').localeCompare(a.date || '') || a.price - b.price;
+    return 0;
+  });
+
+  return list;
+}
+
+function render() {
+  const visibleSaved = ITEMS.filter(i => savedIds.has(i.id) && !passedIds.has(i.id)).length;
+  document.getElementById('stat-saved').textContent = visibleSaved;
+  document.getElementById('saved-pill-cnt').textContent = visibleSaved;
+
+  const restoreBtn = document.getElementById('restore-passed-btn');
+  if (passedIds.size > 0) {
+    restoreBtn.style.display = 'inline-block';
+    restoreBtn.textContent = `Restore Passed (${passedIds.size})`;
+  } else {
+    restoreBtn.style.display = 'none';
+  }
+
+  const list = getFiltered();
+  const grid = document.getElementById('cards-grid');
+  const tbody = document.getElementById('table-body');
+  const empty = document.getElementById('empty-state');
+
+  if (list.length === 0) {
+    grid.innerHTML = '';
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  grid.innerHTML = list.map(it => {
+    const isSaved = savedIds.has(it.id);
+    const imgHtml = it.image
+      ? `<img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" />`
+      : `<div class="img-placeholder">No preview photo</div>`;
+
+    const badges = [];
+    badges.push(`<span class="badge ${it.is_dressage ? 'dressage' : ''}">${esc(it.discipline)}</span>`);
+    if (it.seat) badges.push(`<span class="badge seat">${esc(it.seat)}</span>`);
+    (it.features || []).forEach(f => {
+      const cls = f.includes('Synthetic') ? 'badge warn' : 'badge feature';
+      badges.push(`<span class="${cls}">${esc(f)}</span>`);
+    });
+
+    return `
+      <article class="card ${isSaved ? 'saved' : ''}">
+        <a class="card-img-wrap" href="${esc(it.url)}" target="_blank" rel="noopener">
+          ${imgHtml}
+          <span class="brand-chip ${brandClass(it.brand)}">${esc(it.brand)}</span>
+          <span class="price-tag">${fmtPrice(it.price)}</span>
+        </a>
+        <div class="card-body">
+          <div class="store-line">
+            <span>${esc(it.store)} &middot; ${esc(it.region)}</span>
+            <span>${esc(it.date)}</span>
+          </div>
+          <a class="card-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          <div class="badges">${badges.join('')}</div>
+          <div class="snippet">${esc(it.snippet || 'Click through to inspect full photos, tree width, and store trial policy.')}</div>
+          <div class="card-actions">
+            <a class="btn-primary" href="${esc(it.url)}" target="_blank" rel="noopener">View Saddle &#8599;</a>
+            <a class="btn-comp" href="${esc(it.ebay_url)}" target="_blank" rel="noopener" title="Check recent sold prices on eBay">Sold Comps &#8599;</a>
+            <button class="btn-icon ${isSaved ? 'saved' : ''}" onclick="toggleSave('${esc(it.id)}')" title="${isSaved ? 'Remove from Watchlist' : 'Save to Watchlist'}">${isSaved ? '&#9733;' : '&#9734;'}</button>
+            <button class="btn-icon" onclick="passItem('${esc(it.id)}')" title="Pass / Hide">&times;</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  tbody.innerHTML = list.map(it => {
+    const isSaved = savedIds.has(it.id);
+    const thumb = it.image
+      ? `<a href="${esc(it.url)}" target="_blank" rel="noopener"><img class="tbl-thumb" src="${esc(it.image)}" alt="" loading="lazy" /></a>`
+      : '';
+    const badges = [
+      `<span class="badge ${it.is_dressage ? 'dressage' : ''}">${esc(it.discipline)}</span>`,
+      it.seat ? `<span class="badge seat">${esc(it.seat)}</span>` : '',
+      ...(it.features || []).map(f => `<span class="badge ${f.includes('Synthetic') ? 'warn' : 'feature'}">${esc(f)}</span>`)
+    ].filter(Boolean).join('');
+
+    return `
+      <tr>
+        <td>${thumb}</td>
+        <td>
+          <a class="tbl-title" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          <div class="badges" style="margin-top:5px; margin-bottom:0;">${badges}</div>
+        </td>
+        <td><span class="brand-chip ${brandClass(it.brand)}" style="position:static; box-shadow:none;">${esc(it.brand)}</span></td>
+        <td><strong>${esc(it.store)}</strong><div style="font-size:11.5px; color:var(--muted);">${esc(it.region)} &middot; ${esc(it.date)}</div></td>
+        <td class="tbl-price">${fmtPrice(it.price)}</td>
+        <td>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <a class="btn-comp" href="${esc(it.ebay_url)}" target="_blank" rel="noopener">Comps &#8599;</a>
+            <button class="btn-icon ${isSaved ? 'saved' : ''}" onclick="toggleSave('${esc(it.id)}')">${isSaved ? '&#9733;' : '&#9734;'}</button>
+            <button class="btn-icon" onclick="passItem('${esc(it.id)}')">&times;</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+document.querySelectorAll('#filter-pills .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#filter-pills .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+document.getElementById('search-input').addEventListener('input', render);
+document.getElementById('sort-select').addEventListener('change', render);
+
+render();
+</script>
+</body>
+</html>
